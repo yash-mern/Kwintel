@@ -6,6 +6,10 @@ export const CALENDLY_URL: string = 'https://calendly.com/kwintelbusiness/30min'
 const params = 'hide_gdpr_banner=1&primary_color=c9a66b&text_color=0f2341';
 export const calendlyLink = CALENDLY_URL ? `${CALENDLY_URL}${CALENDLY_URL.includes('?') ? '&' : '?'}${params}` : '';
 
+// The embedded scheduler hides Calendly's own details panel (host, title, description), which our page
+// already explains, so only the compact date and time picker shows.
+export const calendlyInlineLink = calendlyLink ? `${calendlyLink}&hide_event_type_details=1&hide_landing_page_details=1` : '';
+
 declare global {
   interface Window {
     Calendly?: {

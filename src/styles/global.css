@@ -12,6 +12,10 @@ img, svg { max-width: 100%; }
   background-size: 100% 100%, 64px 64px, 64px 64px; animation: kw-grid 14s linear infinite; }
 
 
+/* Calendly date and time picker (details panel hidden, so it stays compact) */
+.kw-cal { height: 580px; min-width: 300px; }
+.kw-cal iframe { display: block; }
+
 /* Header: desktop links vs. mobile menu */
 .kw-nav-desktop { display: flex; }
 .kw-burger { display: none; background: transparent; border: 1px solid rgba(255,255,255,.2); border-radius: 8px; width: 46px; height: 46px; align-items: center; justify-content: center; cursor: pointer; }
@@ -36,6 +40,7 @@ img, svg { max-width: 100%; }
   main [style*="padding: 64px 56px"] { padding: 40px 24px !important; }
   main [style*="padding: 44px"], main [style*="padding: 40px"] { padding: 26px !important; }
   .kw-hero-art { display: none !important; }
+  .kw-sched-info { border-right: 0 !important; border-bottom: 1px solid #E3E5EA; }
   main .kw-stats { padding: 0 !important; }
   main .kw-stat { border-left: 0 !important; }
 }
@@ -43,4 +48,5 @@ img, svg { max-width: 100%; }
   main [style*="minmax("] { grid-template-columns: 1fr !important; }
   main h1 { font-size: 34px !important; }
   main h2 { font-size: 28px !important; }
+  .kw-cal { height: 620px; }
 }
