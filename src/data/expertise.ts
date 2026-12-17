@@ -7,6 +7,35 @@ export const TEAM = [
   { n: 6, label: 'Full stack developers', text: 'MERN, Java and Python web applications and APIs.' },
 ];
 
+// ---------- Full stack ----------
+
+export const STACKS = [
+  { name: 'MERN', tech: 'MongoDB · Express · React · Node.js', text: 'JavaScript end to end. Fast to build and ideal for SaaS products, dashboards and real-time apps.' },
+  { name: 'Java', tech: 'Java · Spring Boot · PostgreSQL', text: 'Robust, high-load systems for enterprise, finance and trading platforms.' },
+  { name: 'Python', tech: 'Python · Django · FastAPI', text: 'Data-heavy applications, fast APIs, automation and AI integrations.' },
+];
+
+export const FULLSTACK_SERVICES = [
+  { name: 'Web apps and SaaS products', text: 'Customer-facing products, from first release to scale.' },
+  { name: 'E-commerce and trading platforms', text: 'Secure checkouts, catalogues, order flows and real-time data.' },
+  { name: 'REST and GraphQL APIs', text: 'Well-documented APIs and integrations with your systems.' },
+  { name: 'Admin panels and dashboards', text: 'Internal tools and reporting your team uses every day.' },
+  { name: 'Cloud and DevOps', text: 'AWS setup, Docker, CI/CD pipelines, monitoring and backups.' },
+  { name: 'Performance and security reviews', text: 'Find and fix slow pages, weak spots and technical debt.' },
+];
+
+export const TECH_GROUPS = [
+  { title: 'Frontend', items: ['React', 'Next.js', 'TypeScript', 'Redux', 'Tailwind CSS'] },
+  { title: 'Backend', items: ['Node.js', 'Express', 'Java', 'Spring Boot', 'Python', 'Django', 'FastAPI'] },
+  { title: 'Databases', items: ['MongoDB', 'PostgreSQL', 'MySQL', 'Redis'] },
+  { title: 'Cloud and DevOps', items: ['AWS', 'Docker', 'GitHub Actions', 'Nginx', 'Linux'] },
+  { title: 'Testing', items: ['Jest', 'Cypress', 'Selenium', 'Postman'] },
+];
+
+export const TECH_COUNT = TECH_GROUPS.reduce((n, g) => n + g.items.length, 0);
+
+// ---------- Salesforce ----------
+
 export const CLOUDS = [
   { name: 'Sales Cloud', text: 'Leads, opportunities, forecasting and sales automation.' },
   { name: 'Service Cloud', text: 'Cases, omni-channel routing, knowledge and service consoles.' },
