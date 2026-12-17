@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { usePageMeta } from '../hooks/usePageMeta';
+import BookingButton from '../components/BookingButton';
 import { CERT_COUNT, CERT_GROUPS, CLOUDS, FULLSTACK_SERVICES, STACKS, TEAM, TECH_COUNT, TECH_GROUPS } from '../data/expertise';
 
 const Arrow = () => (
@@ -191,7 +192,7 @@ export default function ExpertisePage() {
             <h2 style={{ margin: 0, fontSize: 40, lineHeight: 1.12, fontWeight: 800, letterSpacing: '-0.02em' }}>Building an app, a Salesforce org, or both?</h2>
             <p style={{ margin: '14px 0 0', color: '#C3CCDA', maxWidth: 560 }}>Tell us what you need. We’ll match you with the right engineers and suggest an approach in a free consultation.</p>
           </div>
-          <Link to="/contact" className="kw-btn kw-pri" style={{ textDecoration: 'none', background: '#C9A66B', color: '#0A1830', padding: '17px 30px', borderRadius: 8, fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 10 }}>Talk to our team<Arrow /></Link>
+          <BookingButton className="kw-btn kw-pri" style={{ textDecoration: 'none', background: '#C9A66B', color: '#0A1830', padding: '17px 30px', borderRadius: 8, fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 10 }}>Talk to our team<Arrow /></BookingButton>
         </div>
       </section>
     </>

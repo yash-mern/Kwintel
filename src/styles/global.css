@@ -6,13 +6,11 @@ img, svg { max-width: 100%; }
 
 .kw-skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: #C9A66B; color: #0A1830; padding: 10px 16px; border-radius: 6px; font-weight: 700; text-decoration: none; transition: top .2s; }
 .kw-skip:focus { top: 12px; }
-.kw-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 
 .kw-page-hero { position: relative; overflow: hidden; margin-top: -71px; color: #FFFFFF; background-color: #0F2341;
   background-image: radial-gradient(circle at 85% 10%, rgba(201,166,107,.18), transparent 45%), linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
   background-size: 100% 100%, 64px 64px, 64px 64px; animation: kw-grid 14s linear infinite; }
 
-.kw-form input:focus, .kw-form select:focus, .kw-form textarea:focus { outline: 2px solid #C9A66B; outline-offset: 1px; border-color: #A8844A !important; }
 
 /* Header: desktop links vs. mobile menu */
 .kw-nav-desktop { display: flex; }

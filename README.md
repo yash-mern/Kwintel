@@ -1,7 +1,7 @@
 # Kwintel website
 
 The Kwintel company website: **React 18 + TypeScript + Vite**, with React Router for the pages
-and **Netlify Forms** for the contact form. Built from the final Kwintel design (logo option C).
+and **Calendly** for booking consultations. Built from the final Kwintel design (logo option C).
 
 ## Pages
 
@@ -12,13 +12,15 @@ and **Netlify Forms** for the contact form. Built from the final Kwintel design 
 | `/salesforce` | `src/pages/SalesforcePage.tsx` |
 | `/solutions` | `src/pages/SolutionsPage.tsx` |
 | `/industries` | `src/pages/IndustriesPage.tsx` |
+| `/expertise` | `src/pages/ExpertisePage.tsx` |
 | `/about` | `src/pages/AboutPage.tsx` |
 | `/contact` | `src/pages/ContactPage.tsx` |
-| `/thank-you` | `src/pages/ThankYouPage.tsx` (shown after the form is sent) |
 | anything else | `src/pages/NotFoundPage.tsx` |
 
 Shared pieces are in `src/components/`: `Header` (menu, Services dropdown, mobile menu),
-`TopBar`, `Footer`, `Logo`, `ContactForm`, `Layout` and `ScrollManager`.
+`TopBar`, `Footer`, `Logo`, `BookingButton` (opens Calendly), `Scheduler` (Calendly embedded in the page),
+`StatsSection`, `Layout` and `ScrollManager`. Team, technology, cloud and certification lists are in
+`src/data/expertise.ts`.
 Animations, cards, buttons and tabs live in `src/styles/design.css`; phone layouts and the
 mobile menu are in `src/styles/global.css`.
 
@@ -52,18 +54,21 @@ mobile menu are in `src/styles/global.css`.
    The settings are read from `netlify.toml` (build command `npm run build`, publish folder `dist`).
 3. Click **Deploy**.
 
-## Turn on the contact form (one-time, after the first deploy)
+## Turn on Calendly booking
 
-1. In your Netlify project, open **Forms** and click **Enable form detection**.
-2. **Redeploy** the site (Deploys › Trigger deploy). Netlify only finds the form on the next deploy.
-3. In **Forms › Submission notifications**, add an **Email notification** for the `contact` form
-   to **kwintelbusiness@gmail.com**.
-4. Netlify sends a confirmation email to that address. **Open it and click Confirm**, or no
-   notifications will arrive.
-5. Send a test from the live site using a real-looking message (full sentences, a real email
-   address). Very short test messages can be flagged as spam; check **Forms › Spam** if one is missing.
+Every "Book a consultation", "Get a free consultation", "Talk to our team" and "Discuss …" button opens
+Calendly in a popup, and the Home and Contact pages show the scheduler in the page.
 
-Every enquiry is also stored under **Forms** in Netlify, so nothing is lost even if an email is.
+1. In Calendly, create the event (for example "Free 30-minute consultation") and connect your calendar
+   and Google Meet or Zoom, so booked slots are blocked and the meeting link is sent automatically.
+2. In the event's **Invitee questions**, add what the old enquiry form asked: company, what they need help
+   with (full stack, Salesforce, cloud/QA, dedicated team, other), budget, project details and whether they
+   want an NDA first.
+3. Copy the event link and paste it into `CALENDLY_URL` in `src/lib/calendly.ts`, then push.
+
+Until `CALENDLY_URL` is set, the buttons go to the Contact page and the scheduler shows an
+"email us" card instead, so visitors can always reach you. Custom brand colours in the scheduler
+need a paid Calendly plan; the free plan shows Calendly's default colours.
 
 ## When you buy a domain
 
@@ -71,14 +76,14 @@ Every enquiry is also stored under **Forms** in Netlify, so nothing is lost even
 2. In Netlify **Site configuration › Environment variables**, add `SITE_URL` = `https://yourdomain.com`
    and redeploy, so `sitemap.xml` uses the new address.
 3. Consider a domain email (for example hello@yourdomain.com) and update it in
-   `TopBar.tsx`, `Footer.tsx`, `ContactForm.tsx`, `ThankYouPage.tsx` and the pages (search for `kwintelbusiness`).
+   `TopBar.tsx`, `Footer.tsx`, `Scheduler.tsx` and the pages (search for `kwintelbusiness`).
 
 ## Hidden for now (add back later)
 
 - Phone number and WhatsApp button
 - LinkedIn links
 - Privacy Policy and Terms pages: add these before running ads or collecting more data; the
-  contact form collects personal details, so a privacy policy is strongly recommended.
+  booking flow collects personal details, so a privacy policy is strongly recommended.
 
 ## Editing content
 

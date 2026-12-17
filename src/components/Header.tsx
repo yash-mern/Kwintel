@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import Logo from './Logo';
+import BookingButton from './BookingButton';
 
 const NAV = [
   { to: '/salesforce', label: 'Salesforce' },
@@ -60,9 +61,9 @@ export default function Header() {
           {NAV.map(n => (
             <NavLink key={n.to} to={n.to} className="kw-link" style={linkColor}>{n.label}</NavLink>
           ))}
-          <Link to="/contact" className="kw-btn kw-pri" style={{ textDecoration: 'none', background: '#C9A66B', color: '#0A1830', padding: '12px 20px', borderRadius: 8, fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+          <BookingButton className="kw-btn kw-pri" style={{ textDecoration: 'none', background: '#C9A66B', color: '#0A1830', padding: '12px 20px', borderRadius: 8, fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 8 }}>
             Get a free consultation<Arrow />
-          </Link>
+          </BookingButton>
         </div>
 
         <button type="button" className="kw-burger" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="kw-mobile-menu" onClick={() => setOpen(o => !o)}>
@@ -81,7 +82,7 @@ export default function Header() {
         {NAV.map(n => (
           <NavLink key={n.to} to={n.to} className="kw-mobile-link" style={linkColor}>{n.label}</NavLink>
         ))}
-        <Link to="/contact" className="kw-btn kw-pri kw-mobile-cta">Get a free consultation<Arrow size={18} /></Link>
+        <BookingButton className="kw-btn kw-pri kw-mobile-cta" onClick={() => setOpen(false)}>Get a free consultation<Arrow size={18} /></BookingButton>
       </div>
     </header>
   );
