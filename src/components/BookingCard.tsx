@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import BookingButton from './BookingButton';
 import { CALENDLY_URL } from '../lib/calendly';
 
@@ -38,6 +39,9 @@ export default function BookingCard() {
 
       <p style={{ margin: '14px 0 0', fontSize: 13, color: '#4A5568', textAlign: 'center' }}>
         Prefer email? <a href={`mailto:${EMAIL}`} style={{ color: '#8A6A35', fontWeight: 600 }}>{EMAIL}</a>
+      </p>
+      <p style={{ margin: '8px 0 0', fontSize: 12, color: '#6B7686', textAlign: 'center' }}>
+        By booking, you agree to our <Link to="/privacy" style={{ color: 'inherit' }}>Privacy Policy</Link>.
       </p>
     </div>
   );

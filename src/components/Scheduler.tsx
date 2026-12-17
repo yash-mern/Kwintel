@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { CALENDLY_URL, calendlyInlineLink, calendlyLink, loadCalendly } from '../lib/calendly';
 
 const EMAIL = 'kwintelbusiness@gmail.com';
@@ -53,6 +54,9 @@ export default function Scheduler() {
             <li key={t} style={{ display: 'flex', gap: 10 }}><Tick />{t}</li>
           ))}
         </ul>
+        <p style={{ margin: 'auto 0 0', fontSize: 12, color: '#6B7686' }}>
+          By booking, you agree to our <Link to="/privacy" style={{ color: 'inherit' }}>Privacy Policy</Link>.
+        </p>
       </div>
 
       {/* Calendly date and time picker */}

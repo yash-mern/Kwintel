@@ -15,6 +15,7 @@ and **Calendly** for booking consultations. Built from the final Kwintel design 
 | `/expertise` | `src/pages/ExpertisePage.tsx` |
 | `/about` | `src/pages/AboutPage.tsx` |
 | `/contact` | `src/pages/ContactPage.tsx` |
+| `/privacy` | `src/pages/PrivacyPage.tsx` |
 | anything else | `src/pages/NotFoundPage.tsx` |
 
 Shared pieces are in `src/components/`: `Header` (menu, Services dropdown, mobile menu),
@@ -82,8 +83,8 @@ need a paid Calendly plan; the free plan shows Calendly's default colours.
 
 - Phone number and WhatsApp button
 - LinkedIn links
-- Privacy Policy and Terms pages: add these before running ads or collecting more data; the
-  booking flow collects personal details, so a privacy policy is strongly recommended.
+- Terms page (optional). The Privacy Policy is at `/privacy` (`src/pages/PrivacyPage.tsx`); update its
+  "Last updated" date whenever you change it, and have it reviewed before running ads.
 
 ## Editing content
 
