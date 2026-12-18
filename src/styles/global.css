@@ -16,6 +16,9 @@ img, svg { max-width: 100%; }
 .kw-cal { height: 580px; min-width: 300px; }
 .kw-cal iframe { display: block; }
 
+/* Top bar: desktop and tablet only (email and hours are in the footer and on the Contact page) */
+@media (max-width: 760px) { .kw-topbar { display: none; } }
+
 /* Header: desktop links vs. mobile menu */
 .kw-nav-desktop { display: flex; }
 .kw-burger { display: none; background: transparent; border: 1px solid rgba(255,255,255,.2); border-radius: 8px; width: 46px; height: 46px; align-items: center; justify-content: center; cursor: pointer; }
